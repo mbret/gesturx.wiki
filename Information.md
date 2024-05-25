@@ -6,4 +6,4 @@ You can still use the library but the footprint will be higher. Using rxjs was a
 
 # Bundle size
 
-minified + gzip: https://badgen.net/bundlephobia/min/react
+![gzip](https://badgen.net/bundlephobia/minzip/gesturx)
