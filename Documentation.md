@@ -1,4 +1,4 @@
-# `gesturx`
+# Description
 
 Gesture recogniser library written with rxjs. 
 
