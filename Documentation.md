@@ -9,7 +9,7 @@ You can still use this library if you don't have rxjs in your project but the fo
 
 ## Bundle size
 
-![gzip](https://badgen.net/bundlephobia/minzip/gesturx)
+![gzip](https://badgen.net/bundlephobia/minzip/gesturx?1)
 
 Extra **~10kb** when not using `rxjs`
 
