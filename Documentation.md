@@ -1,16 +1,25 @@
-# Description
+# Information
 
 Gesture recogniser library written with rxjs. 
 
-## I don't have or want to use `rxjs`
+## Why `rxjs`?
 
-You can still use the library but the footprint will be higher. Using rxjs was a design choice to have a library easy to maintain and develop but have some tradeoff for non rxjs projects.
+Using rxjs was a design choice to have a library easy to maintain and develop but have some tradeoff for non rxjs projects.
+You can still use this library if you don't have rxjs in your project but the footprint will be higher. Check below for size information.
 
 ## Bundle size
 
 ![gzip](https://badgen.net/bundlephobia/minzip/gesturx)
 
 Extra **~10kb** when not using `rxjs`
+
+# Getting Started
+
+## Installation
+
+```bash
+$ npm install gesturx rxjs
+```
 
 ## Default Options
 
