@@ -10,6 +10,8 @@ You can still use this library if you don't have rxjs in your project but the fo
 ## Bundle size
 
 ![gzip](https://img.shields.io/badge/gzip-~3%20KB-blue)
+![](https://img.shields.io/npm/dw/gesturx)
+![Code Climate](https://codeclimate.com/github/mbret/gesturx/badges/gpa.svg)
 
 ![rxjs](https://img.shields.io/badge/gzip%20+%20rxjs-~11.9%20KB-blue)
 
