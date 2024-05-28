@@ -1,6 +1,6 @@
-# Information
+# `gesturx`
 
-Gesture recogniser library written with rxjs. 
+Gesture recogniser library written with rxjs for the modern web. 
 
 ## Why `rxjs`?
 
@@ -9,9 +9,13 @@ You can still use this library if you don't have rxjs in your project but the fo
 
 ## Bundle size
 
-![gzip](https://badgen.net/bundlephobia/minzip/gesturx?1)
+![gzip](https://img.shields.io/badge/gzip-~3%20KB-blue)
 
-Extra **~10kb** when not using `rxjs`
+![rxjs](https://img.shields.io/badge/gzip%20+%20rxjs-~11.9%20KB-blue)
+
+![tree-shaking](https://img.shields.io/badge/tree%20shaking-supported-green)
+
+In the case you are not using `rxjs` already in your project, there is a small extra weight to consider.
 
 # Getting Started
 
