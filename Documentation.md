@@ -57,11 +57,31 @@ recognizable.initialize(
 )
 ```
 
-# Recognizers & Recognizable
+# Recognizable
+
+To start recognizing gestures on an element, wrap it with a `Recognizable` instance:
+
+```typescript
+const recognizable = new Recognizable({
+  recognizers: [
+    new TapRecognizer(),
+    new RotateRecognizer()
+  ]
+})
+
+recognizable.initialize(
+  // The div you want to register gestures on
+  document.getElementById("myPan")!,
+)
+```
+
+The `Recognizable` will offer convenient methods to access all your events and also configure the element to be compatible with gestures.
+
+You can create as many as you want but be careful when having elements overlapping each other. You may end up with conflicting gestures.
+
+# Recognizers
 
 The core idea of the library is to create a `Recognizable` element and attach several `Recognizer` to it.
-
-## `Recognizer`
 
 Each gestures you want to detect has or can have a `Recognizer` (`TapRecognizer`, `PinchRecognizer`, etc). You simply pass them to the `Recognizable` instance and they will work automatically.
 
@@ -78,11 +98,25 @@ You should not reuse the same instances in different `Recognizable` since they w
 
 When needed you can create your own `Recognizer` by extending `AbstractPanRecognizer`. You can check the codebase to have an idea how to use it.
 
-## `Recognizable`
+## `failWith` option
 
-The `Recognizable` will offer convenient methods to access all your events and also configure the element to be compatible with gestures.
+Every recognizer has an option `failWith` option which can be used to explicitely cancel or fail a gesture. A good example is cancelling a tap if we detect a pan gesture. Ideally you would be able to configure your `TapRecognizer` correctly but if you have a pan recognizer and want to make sure you never have conflict, you can use it like this:
 
-You can create as many as you want but be careful when having elements overlapping each other. You may end up with conflicting gestures.
+```typescript
+const panRecognizer = new PanRecognizer()
+const tapRecognizer = new TapRecognizer({
+  maxTaps: 3,
+  failWith: [panRecognizer]
+})
+```
+
+In this scenario you are sure to not detect a tap gesture while having a pan gesture started. See this as double security in some cases.
+
+## `RecognizerEvent`
+
+Every core recognizer extends the class `Recognizer`. As a result, every event output share the same base properties. Specific recognizer may or may not add specific properties to their gestures.
+
+You can find the [RecognizerEvent definition here](https://github.com/mbret/gesturx/blob/main/src/core/recognizer/RecognizerEvent.ts)
 
 # Default Options
 
@@ -91,3 +125,93 @@ The default options are configured to match the most common use case.
 For example the tap recogniser will recognise up to 2 taps and the pan recogniser will only start registering gesture when the fingers start moving a reasonable threshold.
 
 You will most likely be fine with the default settings but if you need to adjust some values remember you can tinker with the options on the [demo](https://gesturx.vercel.app/) as well.
+
+# Gestures
+
+## Hold
+
+A hold is detected when the user touches the screen without releasing it.
+
+#### Options
+
+* `options.delay` *optional* - The minimum delay to recognizer the event. This number is measured in milliseconds.
+	* default: `0`
+* `options.numInputs` *optional* - The number of inputs to trigger the event.
+	* default: `1`
+* `options.posThreshold` *optional* - The minimum number of pixels the input has to move to trigget this gesture.
+   * Default: `0`
+
+#### Example
+
+```typescript
+new HoldRecognizer({
+  numInputs: 2
+})
+```
+
+## Pan
+
+A pan is detected when the user touches the screen and moves about the area.
+
+#### Options
+
+* `options.numInputs` *optional* - The number of inputs to trigger the event.
+	* default: `1`
+* `options.posThreshold` *optional* - The minimum number of pixels the input has to move to trigget this gesture.
+   * Default: `15`
+
+#### Example
+
+```typescript
+new HoldRecognizer({
+  numInputs: 2
+})
+```
+
+## Rotate
+
+A Rotate is detected when:
+ * the user has two or more inputs moving about a circle on the edges of a diameter.
+ * the user has one input moving in a circular motion around the center point of the bound target element.
+
+#### Options
+
+* `options.numInputs` *optional* - The number of inputs to trigger the event.
+   * default: `2`
+* `options.posThreshold` *optional* - The minimum number of pixels the input has to move to trigget this gesture.
+   * Default: `15`
+
+#### Example
+
+```typescript
+new RotateRecognizer({
+  numInputs: 2
+})
+```
+
+### Swipe
+
+A swipe is detected when the user touches the screen and moves in a relatively increasing velocity, leaving the screen at some point before it drops below a certain velocity.
+
+#### Options
+
+* `options.numInputs` *optional* - The number of inputs to trigger the event.
+	* Default: 1
+* `options.escapeVelocity` *optional* - The minimum velocity (px/ms) that the gesture has to obtain by the end event.
+	* Default: 0.2
+* `options.maxRestTime` *optional* - The amount of time allowed in milliseconds inbetween events before a the motion becomes inelligible to be a swipe.
+	* Default: 100
+
+
+#### Example
+```typescript
+new SwipeRecognizer({
+  numInputs: 2,
+});
+```
+
+#### Emits
+
+Contains all properties from `RecognizerEvent`
+
+* `angle` - The angle the swipe ended at in degrees, relative to the unit circle. (e.g. straight down is 270deg while straight left is 180deg).
