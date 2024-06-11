@@ -139,11 +139,11 @@ A hold is detected when the user touches the screen without releasing it.
 #### Options
 
 * `options.delay` *optional* - The minimum delay to recognizer the event. This number is measured in milliseconds.
-	* default: `0`
+  * default: `0`
 * `options.numInputs` *optional* - The number of inputs to trigger the event.
-	* default: `1`
+  * default: `1`
 * `options.posThreshold` *optional* - The minimum number of pixels the input has to move to trigget this gesture.
-   * Default: `0`
+  * Default: `0`
 
 #### Example
 
