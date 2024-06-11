@@ -57,7 +57,7 @@ recognizable.initialize(
 )
 ```
 
-# Recognizable
+# `Recognizable`
 
 To start recognizing gestures on an element, wrap it with a `Recognizable` instance:
 
@@ -75,9 +75,13 @@ recognizable.initialize(
 )
 ```
 
-The `Recognizable` will offer convenient methods to access all your events and also configure the element to be compatible with gestures.
+The `Recognizable` instance will offer convenient methods to access all your events and also configure the element to be compatible with gestures.
 
 You can create as many as you want but be careful when having elements overlapping each other. You may end up with conflicting gestures.
+
+## API
+
+Visit the [Recognizable API here](https://github.com/mbret/gesturx/blob/main/src/core/recognizable/RecognizableInterface.ts)
 
 # Recognizers
 
@@ -118,7 +122,7 @@ Every core recognizer extends the class `Recognizer`. As a result, every event o
 
 You can find the [RecognizerEvent definition here](https://github.com/mbret/gesturx/blob/main/src/core/recognizer/RecognizerEvent.ts)
 
-# Default Options
+## Default Options
 
 The default options are configured to match the most common use case.
 
