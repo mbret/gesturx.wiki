@@ -136,14 +136,9 @@ You will most likely be fine with the default settings but if you need to adjust
 
 A hold is detected when the user touches the screen without releasing it.
 
-#### Options
+### API
 
-* `options.delay` *optional* - The minimum delay to recognizer the event. This number is measured in milliseconds.
-  * default: `0`
-* `options.numInputs` *optional* - The number of inputs to trigger the event.
-  * default: `1`
-* `options.posThreshold` *optional* - The minimum number of pixels the input has to move to trigget this gesture.
-  * Default: `0`
+[Visit the API here](https://github.com/mbret/gesturx/blob/main/src/core/hold/HoldRecognizerInterface.ts)
 
 #### Example
 
