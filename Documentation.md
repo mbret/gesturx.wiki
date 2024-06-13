@@ -136,6 +136,9 @@ You will most likely be fine with the default settings but if you need to adjust
 
 A hold is detected when the user touches the screen without releasing it.
 
+Usually not needed if you have other gestures such as pan setup but can be useful if you really just need to
+know wheter the user is holding or not the element (screen).
+
 ### API
 
 [Visit the API here](https://github.com/mbret/gesturx/blob/main/src/core/hold/HoldRecognizerInterface.ts)
@@ -151,6 +154,10 @@ new HoldRecognizer({
 ## Pan
 
 A pan is detected when the user touches the screen and moves about the area.
+
+Typically used to move elements around the screen.
+
+**This recognizer is a basic wrapper around the `Recognizer` abstract class which all other recognizer inherit. This is because pan is the source of all gestures. It simply track the first touch to the last release and the moving in between.**
 
 ### API
 
