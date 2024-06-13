@@ -185,11 +185,11 @@ new RotateRecognizer({
 })
 ```
 
-### Swipe
+## Swipe
 
 A swipe is detected when the user touches the screen and moves in a relatively increasing velocity, leaving the screen at some point before it drops below a certain velocity.
 
-#### Options
+### Options
 
 * `options.numInputs` *optional* - The number of inputs to trigger the event.
 	* Default: 1
