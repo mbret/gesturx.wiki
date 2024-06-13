@@ -140,7 +140,7 @@ A hold is detected when the user touches the screen without releasing it.
 
 [Visit the API here](https://github.com/mbret/gesturx/blob/main/src/core/hold/HoldRecognizerInterface.ts)
 
-#### Example
+### Example
 
 ```typescript
 new HoldRecognizer({
@@ -156,7 +156,7 @@ A pan is detected when the user touches the screen and moves about the area.
 
 [Visit the API here](https://github.com/mbret/gesturx/blob/main/src/core/pan/PanRecognizerInterface.ts)
 
-#### Example
+### Example
 
 ```typescript
 new HoldRecognizer({
@@ -170,14 +170,14 @@ A Rotate is detected when:
  * the user has two or more inputs moving about a circle on the edges of a diameter.
  * the user has one input moving in a circular motion around the center point of the bound target element.
 
-#### Options
+### Options
 
 * `options.numInputs` *optional* - The number of inputs to trigger the event.
    * default: `2`
 * `options.posThreshold` *optional* - The minimum number of pixels the input has to move to trigget this gesture.
    * Default: `15`
 
-#### Example
+### Example
 
 ```typescript
 new RotateRecognizer({
@@ -199,7 +199,7 @@ A swipe is detected when the user touches the screen and moves in a relatively i
 	* Default: 100
 
 
-#### Example
+### Example
 ```typescript
 new SwipeRecognizer({
   numInputs: 2,
