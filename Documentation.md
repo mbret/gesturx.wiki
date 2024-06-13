@@ -195,18 +195,15 @@ A Rotate is detected when:
  * the user has two or more inputs moving about a circle on the edges of a diameter.
  * the user has one input moving in a circular motion around the center point of the bound target element.
 
-### Options
+### API
 
-* `options.numInputs` *optional* - The number of inputs to trigger the event.
-   * default: `2`
-* `options.posThreshold` *optional* - The minimum number of pixels the input has to move to trigget this gesture.
-   * Default: `15`
+[Visit the API here](https://github.com/mbret/gesturx/blob/main/src/core/rotate/RotateRecognizerInterface.ts)
 
 ### Example
 
 ```typescript
 new RotateRecognizer({
-  numInputs: 2
+  posThreshold: 0
 })
 ```
 
