@@ -152,12 +152,9 @@ new HoldRecognizer({
 
 A pan is detected when the user touches the screen and moves about the area.
 
-#### Options
+### API
 
-* `options.numInputs` *optional* - The number of inputs to trigger the event.
-	* default: `1`
-* `options.posThreshold` *optional* - The minimum number of pixels the input has to move to trigget this gesture.
-   * Default: `15`
+[Visit the API here](https://github.com/mbret/gesturx/blob/main/src/core/pan/PanRecognizerInterface.ts)
 
 #### Example
 
