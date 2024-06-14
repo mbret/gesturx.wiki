@@ -132,6 +132,20 @@ You will most likely be fine with the default settings but if you need to adjust
 
 # Gestures
 
+## Tap
+
+A tap is detected when the user touches the screen and releases in quick succession.
+
+### API
+
+[Visit the API here](https://github.com/mbret/gesturx/blob/main/src/core/tap/TapRecognizerInterface.ts)
+
+### Example
+```typescript
+new TapRecognizer({
+  maxTaps: 3,
+});
+
 ## Hold
 
 A hold is detected when the user touches the screen without releasing it.
@@ -211,25 +225,13 @@ new RotateRecognizer({
 
 A swipe is detected when the user touches the screen and moves in a relatively increasing velocity, leaving the screen at some point before it drops below a certain velocity.
 
-### Options
+### API
 
-* `options.numInputs` *optional* - The number of inputs to trigger the event.
-	* Default: 1
-* `options.escapeVelocity` *optional* - The minimum velocity (px/ms) that the gesture has to obtain by the end event.
-	* Default: 0.2
-* `options.maxRestTime` *optional* - The amount of time allowed in milliseconds inbetween events before a the motion becomes inelligible to be a swipe.
-	* Default: 100
-
+[Visit the API here](https://github.com/mbret/gesturx/blob/main/src/core/swipe/SwipeRecognizerInterface.ts)
 
 ### Example
 ```typescript
 new SwipeRecognizer({
-  numInputs: 2,
+  escapeVelocity: 1,
 });
 ```
-
-#### Emits
-
-Contains all properties from `RecognizerEvent`
-
-* `angle` - The angle the swipe ended at in degrees, relative to the unit circle. (e.g. straight down is 270deg while straight left is 180deg).
