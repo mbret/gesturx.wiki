@@ -146,6 +146,7 @@ new TapRecognizer({
   maxTaps: 3,
 });
 
+
 ## Hold
 
 A hold is detected when the user touches the screen without releasing it.
