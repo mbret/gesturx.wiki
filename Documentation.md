@@ -51,10 +51,10 @@ recognizable.events$.subscribe((event) => {
   }
 })
 
-recognizable.initialize(
+recognizable.update({
   // The div you want to register gestures on
-  document.getElementById("myPan")!,
-)
+  container: document.getElementById("myPan")!,
+})
 ```
 
 # `Recognizable`
@@ -69,15 +69,17 @@ const recognizable = new Recognizable({
   ]
 })
 
-recognizable.initialize(
+recognizable.update({
   // The div you want to register gestures on
-  document.getElementById("myPan")!,
-)
+  container: document.getElementById("myPan")!,
+})
 ```
 
 The `Recognizable` instance will offer convenient methods to access all your events and also configure the element to be compatible with gestures.
 
 You can create as many as you want but be careful when having elements overlapping each other. You may end up with conflicting gestures.
+
+As soon as you update it with a valid container, the recognizers will start listening to events. You can update it whenever you want and change the container at any moment. Only one container per recognizable instance can be used however.
 
 ## API
 
