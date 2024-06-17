@@ -239,3 +239,9 @@ new SwipeRecognizer({
   escapeVelocity: 1,
 });
 ```
+
+# Custom recognizer
+
+If you need to make a custom gesture, whether it's expanding on an existing one or a completely different one you can extend any recognizer or the base `Recognizer` class. This will ensure compatibility with the recognizable instance.
+
+You can look at the source code for all recognizers to help you in the task. The `Recognizer` base class has various `pan` observables which you can use to build your own gesture handler.
